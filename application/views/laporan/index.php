@@ -6,11 +6,39 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://code.highcharts.com/highcharts.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
-<body class="p-4">
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="<?= base_url('dashboard') ?>">Inventory System</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('dashboard') ?>">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('transaksi') ?>">Transaksi</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="<?= base_url('laporan') ?>">Laporan</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('auth/logout') ?>">Logout <i class="fas fa-sign-out-alt"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
     <h3>Laporan Transaksi Harian</h3>
-    <a href="<?= base_url('transaksi') ?>" class="btn btn-secondary mb-3">Kembali</a>
     <div id="chartContainer" style="height: 400px;"></div>
   </div>
 
