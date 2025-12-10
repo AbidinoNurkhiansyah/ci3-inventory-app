@@ -85,7 +85,7 @@
                   <div class="text-center">
                     <p class="mt-15 mb-0">
                       Don't have an account?
-                      <a href="auth_register.html" class="text-warning ms-5"
+                     <a href="<?= base_url('auth/register')?>" class="text-warning ms-5"
                         >Sign Up</a
                       >
                     </p>
@@ -118,5 +118,30 @@
     <script src="<?=base_url("assets/js/vendors.min.js")?>"></script>
     <script src="<?=base_url("assets/js/pages/chat-popup.js")?>"></script>
     <script src="<?=base_url("assets/icons/feather-icons/feather.min.js")?>"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <?php if ($this->session->flashdata('success')) : ?>
+    <script>
+      Swal.fire({
+        icon: 'success',
+        title: 'Berhasil',
+        text: '<?= $this->session->flashdata("success") ?>',
+        timer: 3000,
+        showConfirmButton: false
+      });
+    </script>
+    <?php endif; ?>
+
+    <?php if ($this->session->flashdata('error')) : ?>
+    <script>
+      Swal.fire({
+        icon: 'error',
+        title: 'Gagal',
+        text: '<?= $this->session->flashdata("error") ?>',
+        timer: 3000,
+        showConfirmButton: false
+      });
+    </script>
+    <?php endif; ?>
   </body>
 </html>
