@@ -28,6 +28,7 @@ class Laporan extends CI_Controller {
     }
     $data['dates'] = $dates;
     $data['totals'] = $totals;
+    $data['daily'] = $daily;
     $this->load->view('laporan/index', $data);
   }
 }

@@ -8,32 +8,7 @@
 </head>
 <body class="bg-light">
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-      <a class="navbar-brand" href="<?= base_url('dashboard') ?>">Inventory System</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="<?= base_url('dashboard') ?>">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('transaksi') ?>">Transaksi</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('laporan') ?>">Laporan</a>
-          </li>
-        </ul>
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('auth/logout') ?>">Logout <i class="fas fa-sign-out-alt"></i></a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <?php $this->load->view('templates/navbar'); ?>
 
   <div class="container">
     <div class="jumbotron">
