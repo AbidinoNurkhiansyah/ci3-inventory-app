@@ -1,119 +1,142 @@
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>Transaksi - Inventory</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-</head>
-<body class="bg-light">
+<!DOCTYPE html>
+<html lang="en">
+<?php $this->load->view('layout/head'); ?>
 
-  <?php $this->load->view('templates/navbar'); ?>
+<body class="hold-transition light-skin sidebar-mini theme-primary fixed">
+<div class="wrapper">
+	<div id="loader"></div>
 
-  <div class="container">
+  <?php $this->load->view('layout/header'); ?>
+  <?php $this->load->view('layout/sidebar'); ?>
 
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+	  <div class="container-full">
+		<!-- Main content -->
+		<section class="content">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Transaksi Barang</h3>
-        <button class="btn btn-primary" onclick="tambahTransaksi()">
-            <i class="fas fa-plus"></i> Tambah Transaksi
-        </button>
-    </div>
-
-    <?php if($this->session->flashdata('success')): ?>
-      <script>Swal.fire('Sukses','<?= $this->session->flashdata('success') ?>','success');</script>
-    <?php endif; ?>
-
-    <?php if($this->session->flashdata('error')): ?>
-      <script>Swal.fire('Gagal','<?= $this->session->flashdata('error') ?>','error');</script>
-    <?php endif; ?>
-
-    <div class="card shadow mb-4">
-        <div class="card-body">
-            <table id="tblTransaksi" class="display table table-bordered table-striped">
-              <thead class="thead-dark">
-                  <tr>
-                      <th>Tanggal</th>
-                      <th>Nama Barang</th>
-                      <th>Qty</th>
-                      <th>Total</th>
-                      <th>Aksi</th>
-                  </tr>
-              </thead>
-              <tbody>
-                <?php foreach($transaksi as $tr): ?>
-                  <tr>
-                    <td><?= $tr->tanggal ?></td>
-                    <td><?= $tr->nama_barang ?></td>
-                    <td><?= $tr->qty ?></td>
-                    <td>Rp <?= number_format($tr->harga * $tr->qty) ?></td>
-                    <td>
-                        <button class="btn btn-warning btn-sm" 
-                                onclick="editTransaksi('<?= $tr->id ?>', '<?= $tr->tanggal ?>', '<?= $tr->kode_barang ?>', '<?= $tr->qty ?>')">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <a href="<?= base_url('transaksi/delete/'.$tr->id) ?>" class="btn btn-danger btn-sm btn-delete">
-                            <i class="fas fa-trash"></i>
-                        </a>
-                    </td>
-                  </tr>
-                <?php endforeach; ?>
-              </tbody>
-            </table>
+      <?php if($this->session->flashdata('success')): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <?= $this->session->flashdata('success') ?>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-    </div>
+      <?php endif; ?>
+
+      <?php if($this->session->flashdata('error')): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <?= $this->session->flashdata('error') ?>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <?php endif; ?>
+
+		  <div class="box">
+			<div class="box-header with-border">
+			  <h3 class="box-title">Transaksi Barang</h3>
+              <div class="box-controls pull-right">
+                <button class="btn btn-primary" onclick="tambahTransaksi()">
+                    <i class="fa fa-plus"></i> Tambah Transaksi
+                </button>
+              </div>
+			</div>
+			<div class="box-body">
+				<div class="table-responsive">
+				  <table id="tblTransaksi" class="table table-striped display" style="width:100%">
+					<thead>
+						<tr>
+							<th>Tanggal</th>
+							<th>Nama Barang</th>
+							<th>Qty</th>
+							<th>Total</th>
+							<th>Aksi</th>
+						</tr>
+					</thead>
+					<tbody>
+            <?php foreach($transaksi as $tr): ?>
+              <tr>
+                <td><?= $tr->tanggal ?></td>
+                <td><?= $tr->nama_barang ?></td>
+                <td><?= $tr->qty ?></td>
+                <td>Rp <?= number_format($tr->harga * $tr->qty) ?></td>
+                <td>
+                    <button class="btn btn-warning btn-sm" 
+                            onclick="editTransaksi('<?= $tr->id ?>', '<?= $tr->tanggal ?>', '<?= $tr->kode_barang ?>', '<?= $tr->qty ?>')">
+                        <i class="fa fa-edit"></i>
+                    </button>
+                    <a href="<?= base_url('transaksi/delete/'.$tr->id) ?>" class="btn btn-danger btn-sm btn-delete">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+					</tbody>
+				  </table>
+				</div>
+			</div>
+		  </div>
+
+		</section>
+		<!-- /.content -->
+	  </div>
   </div>
+  <!-- /.content-wrapper -->
 
-  <!-- Modal Transaksi -->
-  <div class="modal fade" id="modalTransaksi" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modalTitle">Tambah Transaksi</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <form id="formTransaksi" method="post" action="<?= base_url('transaksi/store') ?>">
-          <div class="modal-body">
-            <input type="hidden" name="id" id="id">
-            
-            <div class="form-group">
-                <label>Tanggal</label>
-                <input type="date" name="tanggal" id="tanggal" class="form-control" value="<?= date('Y-m-d') ?>" required>
-            </div>
+  <?php $this->load->view('layout/footer'); ?>
 
-            <div class="form-group">
-                <label>Nama Barang</label>
-                <select name="kode_barang" id="kode_barang" class="form-control" required>
-                    <option value="">-- Pilih Barang --</option>
-                    <?php foreach($barang as $b): ?>
-                        <option value="<?= $b->kode_barang ?>">
-                            <?= $b->nama_barang ?> (Rp <?= number_format($b->harga) ?>)
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
+</div>
+<!-- ./wrapper -->
 
-            <div class="form-group">
-                <label>Jumlah (Qty)</label>
-                <input type="number" name="qty" id="qty" class="form-control" min="1" required>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-            <button type="submit" class="btn btn-primary">Simpan</button>
-          </div>
-        </form>
+<!-- Modal Transaksi -->
+<div class="modal fade" id="modalTransaksi" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Tambah Transaksi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+      <form id="formTransaksi" method="post" action="<?= base_url('transaksi/store') ?>">
+        <div class="modal-body">
+          <input type="hidden" name="id" id="id">
+          
+          <div class="form-group">
+              <label class="form-label">Tanggal</label>
+              <input type="date" name="tanggal" id="tanggal" class="form-control" value="<?= date('Y-m-d') ?>" required>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Nama Barang</label>
+              <select name="kode_barang" id="kode_barang" class="form-select" required>
+                  <option value="">-- Pilih Barang --</option>
+                  <?php foreach($barang as $b): ?>
+                      <option value="<?= $b->kode_barang ?>" data-harga="<?= $b->harga ?>">
+                          <?= $b->nama_barang ?> (Rp <?= number_format($b->harga) ?>)
+                      </option>
+                  <?php endforeach; ?>
+              </select>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Jumlah (Qty)</label>
+              <input type="number" name="qty" id="qty" class="form-control" min="1" required>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Total Harga</label>
+              <input type="text" id="total_harga" class="form-control" readonly>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
     </div>
   </div>
+</div>
 
+<?php $this->load->view('layout/scripts'); ?>
+
+<!-- Page Specific JS -->
+<script src="<?= base_url('assets/vendor_components/datatable/datatables.min.js') ?>"></script>
 <script>
 $(document).ready(function(){
   $('#tblTransaksi').DataTable();
@@ -136,6 +159,22 @@ $(document).ready(function(){
         }
       })
   });
+
+  // Calculate Total Price
+  function hitungTotal() {
+      var harga = $('#kode_barang option:selected').data('harga');
+      var qty = $('#qty').val();
+      if(harga && qty) {
+          var total = harga * qty;
+          $('#total_harga').val('Rp ' + new Intl.NumberFormat('id-ID').format(total));
+      } else {
+          $('#total_harga').val('');
+      }
+  }
+
+  $('#kode_barang, #qty').on('change keyup', function() {
+      hitungTotal();
+  });
 });
 
 function tambahTransaksi() {
@@ -145,7 +184,9 @@ function tambahTransaksi() {
     $('#tanggal').val('<?= date('Y-m-d') ?>');
     $('#kode_barang').val('');
     $('#qty').val('');
-    $('#modalTransaksi').modal('show');
+    $('#total_harga').val('');
+    var myModal = new bootstrap.Modal(document.getElementById('modalTransaksi'));
+    myModal.show();
 }
 
 function editTransaksi(id, tanggal, kode, qty) {
@@ -155,7 +196,26 @@ function editTransaksi(id, tanggal, kode, qty) {
     $('#tanggal').val(tanggal);
     $('#kode_barang').val(kode);
     $('#qty').val(qty);
-    $('#modalTransaksi').modal('show');
+    
+    // Trigger calculation for edit mode
+    var harga = $('#kode_barang option:selected').data('harga'); // note: this might need a slight delay or manual fetch if the select isn't ready, but typically ok here since options are loaded static
+    // Actually, we must manually trigger change or call function after ensuring value is set.
+    // Since we set value immediately before, we can call logic.
+    // However, options are rendered server side so they are available immediately.
+    
+    // We need to make sure the select value is actually applied before calculating.
+    // .val(kode) is synchronous, so it should be fine.
+    
+    // Re-trigger calculation logic
+    var selectedOption = $('#kode_barang option[value="'+kode+'"]');
+    var harga = selectedOption.data('harga');
+    if(harga && qty) {
+         var total = harga * qty;
+         $('#total_harga').val('Rp ' + new Intl.NumberFormat('id-ID').format(total));
+    }
+
+    var myModal = new bootstrap.Modal(document.getElementById('modalTransaksi'));
+    myModal.show();
 }
 </script>
 </body>

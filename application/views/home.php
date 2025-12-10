@@ -1,22 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <link rel="icon" href="<?=base_url('assets/images/favicon.ico') ?>" />
-
-    <title>EduAdmin - Dashboard</title>
-
-    <!-- Vendors Style-->
-    <link rel="stylesheet" href="<?=base_url('assets/css/vendors_css.css') ?>" />
-
-    <!-- Style-->
-    <link rel="stylesheet" href="<?=base_url('assets/css/style.css') ?>" />
-    <link rel="stylesheet" href="<?=base_url('assets/css/skin_color.css') ?>" />
-  </head>
+    <?php $this->load->view('layout/head'); ?>
 
   <body class="hold-transition light-skin sidebar-mini theme-primary fixed">
     <div class="wrapper">
@@ -771,23 +755,7 @@
         </div>
       </div>
       <!-- /.content-wrapper -->
-      <footer class="main-footer">
-        <div class="pull-right d-none d-sm-inline-block">
-          <ul
-            class="nav nav-primary nav-dotted nav-dot-separated justify-content-center justify-content-md-end"
-          >
-            <li class="nav-item">
-              <a class="nav-link" href="javascript:void(0)">FAQ</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Purchase Now</a>
-            </li>
-          </ul>
-        </div>
-        &copy; 2021
-        <a href="https://www.multipurposethemes.com/">Multipurpose Themes</a>.
-        All Rights Reserved.
-      </footer>
+      <?php $this->load->view('layout/footer'); ?>
 
       <!-- Control Sidebar -->
       <aside class="control-sidebar">
@@ -1297,8 +1265,7 @@
             </div>
             <div class="chat-msg user">
               <div class="d-flex align-items-center">
-                <span class="msg-avatar">
-                  <img src="<?=base_url('assets/images/avatar/2.jpg') ?>\" class="avatar avatar-lg" />
+                  <img src="<?=base_url('assets/images/avatar/2.jpg') ?>" class="avatar avatar-lg" />
                 </span>
                 <div class="mx-10">
                   <a href="#" class="text-dark hover-primary fw-bold"
@@ -1331,32 +1298,6 @@
 
     <!-- Page Content overlay -->
 
-    <!-- Vendor JS -->
-    <script src="<?=base_url('assets/js/vendors.min.js') ?>"></script>
-    <script src="<?=base_url('assets/js/pages/chat-popup.js') ?>"></script>
-    <script src="<?=base_url('assets/icons/feather-icons/feather.min.js') ?>"></script>
-
-    <script src="<?=base_url('assets/vendor_components/apexcharts-bundle/dist/apexcharts.js') ?>"></script>
-    <script src="<?=base_url('assets/vendor_components/moment/min/moment.min.js') ?>"></script>
-    <script src="<?=base_url('assets/vendor_components/fullcalendar/fullcalendar.js') ?>"></script>
-
-    <!-- EduAdmin App -->
-    <script src="<?=base_url('assets/js/template.js') ?>"></script>
-    <script src="<?=base_url('assets/js/pages/dashboard.js') ?>"></script>
-    <script src="<?=base_url('assets/js/pages/calendar.js') ?>"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <?php if ($this->session->flashdata('success')) : ?>
-  <script>
-    Swal.fire({
-      icon: 'success',
-      title: 'Berhasil',
-      text: '<?= $this->session->flashdata("success") ?>',
-      timer: 3000,
-      showConfirmButton: false
-    });
-  </script>
-  <?php endif; ?>
+    <?php $this->load->view('layout/scripts'); ?>
   </body>
 </html>

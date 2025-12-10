@@ -1,61 +1,79 @@
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>Laporan - Inventory</title>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://code.highcharts.com/highcharts.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-</head>
-<body class="bg-light">
+<!DOCTYPE html>
+<html lang="en">
+<?php $this->load->view('layout/head'); ?>
 
-  <?php $this->load->view('templates/navbar'); ?>
+<body class="hold-transition light-skin sidebar-mini theme-primary fixed">
+<div class="wrapper">
+	<div id="loader"></div>
 
-  <div class="container">
-    <h3>Laporan Transaksi Harian</h3>
-    <div class="card shadow mb-4">
-        <div class="card-body">
-            <div id="chartContainer" style="height: 400px;"></div>
-        </div>
-    </div>
+  <?php $this->load->view('layout/header'); ?>
+  <?php $this->load->view('layout/sidebar'); ?>
 
-    <div class="card shadow">
-        <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">Detail Laporan Harian</h5>
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered table-striped">
-                <thead class="thead-dark">
-                    <tr>
-                        <th>Tanggal</th>
-                        <th>Total Transaksi (Rp)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if(!empty($daily)): ?>
-                        <?php foreach($daily as $d): ?>
-                        <tr>
-                            <td><?= date('d F Y', strtotime($d->tanggal)) ?></td>
-                            <td>Rp <?= number_format($d->total, 0, ',', '.') ?></td>
-                        </tr>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr>
-                            <td colspan="2" class="text-center">Belum ada data transaksi bulan ini.</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
-    </div>
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+	  <div class="container-full">
+		<!-- Main content -->
+		<section class="content">
+
+		  <div class="box">
+			<div class="box-header with-border">
+			  <h3 class="box-title">Laporan Transaksi Harian</h3>
+			</div>
+			<div class="box-body">
+                <div id="chartContainer" style="height: 400px;"></div>
+			</div>
+		  </div>
+
+          <div class="box">
+            <div class="box-header with-border">
+                <h3 class="box-title">Detail Laporan Harian</h3>
+            </div>
+            <div class="box-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="bg-primary">
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Total Transaksi (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if(!empty($daily)): ?>
+                                <?php foreach($daily as $d): ?>
+                                <tr>
+                                    <td><?= date('d F Y', strtotime($d->tanggal)) ?></td>
+                                    <td>Rp <?= number_format($d->total, 0, ',', '.') ?></td>
+                                </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="2" class="text-center">Belum ada data transaksi bulan ini.</td>
+                                </tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+          </div>
+
+		</section>
+		<!-- /.content -->
+	  </div>
   </div>
+  <!-- /.content-wrapper -->
 
+  <?php $this->load->view('layout/footer'); ?>
+
+</div>
+<!-- ./wrapper -->
+
+<?php $this->load->view('layout/scripts'); ?>
+<script src="https://code.highcharts.com/highcharts.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   Highcharts.chart('chartContainer', {
     chart: { type: 'column' },
-    title: { text: 'Laporan Transaksi Harian' },
+    title: { text: null },
     xAxis: { categories: <?= json_encode($dates) ?> },
     yAxis: {
       title: { text: 'Total Transaksi (Rp)' },
