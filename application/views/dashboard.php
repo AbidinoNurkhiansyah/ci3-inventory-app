@@ -1,40 +1,83 @@
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>Dashboard - Inventory</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-</head>
-<body class="bg-light">
+﻿<!DOCTYPE html>
+<html lang="en">
+<?php $this->load->view('layout/head'); ?>
 
-  <?php $this->load->view('templates/navbar'); ?>
+<body class="hold-transition light-skin sidebar-mini theme-primary fixed">
+  <div class="wrapper">
+    <div id="loader"></div>
 
-  <div class="container">
-    <div class="jumbotron">
-      <h1 class="display-4">Selamat Datang, <?= $this->session->userdata('username') ?>!</h1>
-      <p class="lead">Selamat datang di Sistem Inventory. Anda login sebagai <strong><?= $this->session->userdata('access') ?></strong>.</p>
-      <hr class="my-4">
-      <p>Silakan pilih menu di bawah ini untuk memulai.</p>
-      <a class="btn btn-primary btn-lg" href="<?= base_url('transaksi') ?>" role="button"><i class="fas fa-shopping-cart"></i> Transaksi</a>
-      <a class="btn btn-info btn-lg" href="<?= base_url('laporan') ?>" role="button"><i class="fas fa-chart-bar"></i> Laporan</a>
+    <?php $this->load->view('layout/header'); ?>
+
+    <?php $this->load->view('layout/sidebar'); ?>
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <div class="container-full">
+        <!-- Main content -->
+        <section class="content">
+
+          <h2>Welcome back, <strong><?= $this->session->userdata('username') ?>!</strong></h2>
+
+
+          <div class="row">
+            <div class="col-lg-6 col-12">
+              <a href="<?= base_url('barang') ?>" class="box pull-up">
+                <div class="box-body">
+                  <div class="d-flex align-items-center">
+                    <div class="icon bg-primary-light rounded-circle w-60 h-60 text-center l-h-80">
+                      <span class="fs-30 icon-Library"><span class="path1"></span><span class="path2"></span></span>
+                    </div>
+                    <div class="ms-15">
+                      <h5 class="mb-0">Total Barang</h5>
+                      <p class="text-fade fs-12 mb-0">Stok Tersedia</p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between mt-20">
+                    <div>
+                      <h2 class="mb-0 text-primary"><?= $total_barang ?></h2>
+                    </div>
+                    <div>
+                      <p class="text-fade fs-12 mb-0">Data Realtime</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-lg-6 col-12">
+              <a href="<?= base_url('transaksi') ?>" class="box pull-up">
+                <div class="box-body">
+                  <div class="d-flex align-items-center">
+                    <div class="icon bg-warning-light rounded-circle w-60 h-60 text-center l-h-80">
+                      <span class="fs-30 icon-Cart"><span class="path1"></span><span class="path2"></span></span>
+                    </div>
+                    <div class="ms-15">
+                      <h5 class="mb-0">Total Transaksi</h5>
+                      <p class="text-fade fs-12 mb-0">Riwayat Penjualan</p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between mt-20">
+                    <div>
+                      <h2 class="mb-0 text-warning"><?= $total_transaksi ?></h2>
+                    </div>
+                    <div>
+                      <p class="text-fade fs-12 mb-0">Data Realtime</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+
+
+        </section>
+        <!-- /.content -->
+      </div>
     </div>
-  </div>
+    <!-- /.content-wrapper -->
+    <?php $this->load->view('layout/footer'); ?>
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-  <?php if ($this->session->flashdata('success')) : ?>
-  <script>
-    Swal.fire({
-      icon: 'success',
-      title: 'Berhasil',
-      text: '<?= $this->session->flashdata("success") ?>',
-      timer: 3000,
-      showConfirmButton: false
-    });
-  </script>
-  <?php endif; ?>
+    <?php $this->load->view('layout/scripts'); ?>
 </body>
+
 </html>
